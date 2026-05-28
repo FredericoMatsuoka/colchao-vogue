@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const links = [
-  { label: "Coleção", href: "#colecao" },
-  { label: "Tecnologia", href: "#tecnologia" },
+  { label: "Colecao", href: "#colecao" },
+  { label: "Galeria", href: "#galeria" },
   { label: "Sobre", href: "#sobre" },
   { label: "Contato", href: "#contato" },
 ];
@@ -15,7 +15,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 30);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -23,60 +23,54 @@ export default function Header() {
   return (
     <motion.header
       animate={{
-        backgroundColor: scrolled ? "rgba(248, 246, 241, 0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
-        borderBottom: scrolled
-          ? "1px solid rgba(26,26,24,0.1)"
-          : "1px solid transparent",
+        backgroundColor: scrolled ? "rgba(8,8,8,0.95)" : "transparent",
+        borderBottomColor: scrolled ? "rgba(204,0,0,0.2)" : "transparent",
       }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50 }}
+      style={{
+        position: "fixed",
+        top: 0, left: 0, right: 0,
+        zIndex: 50,
+        borderBottom: "1px solid transparent",
+        backdropFilter: scrolled ? "blur(16px)" : "none",
+      }}
+      transition={{ duration: 0.35 }}
     >
       <div className="container" style={{ height: "var(--header-h)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {/* Logo */}
         <motion.a
           href="#"
-          style={{ display: "flex", flexDirection: "column", gap: "2px" }}
-          whileHover={{ opacity: 0.75 }}
-          transition={{ duration: 0.2 }}
+          style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}
+          whileHover={{ opacity: 0.85 }}
         >
-          <span style={{ fontFamily: "var(--font-heading)", fontSize: "1.4rem", fontWeight: 500, letterSpacing: "0.06em", color: "var(--color-cv-text)", lineHeight: 1 }}>
+          <span style={{ fontFamily: "var(--font-heading)", fontSize: "1.6rem", fontWeight: 700, letterSpacing: "0.08em", color: "#F0EDED", textTransform: "uppercase", lineHeight: 1 }}>
             VOGUE
           </span>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "0.55rem", fontWeight: 600, letterSpacing: "0.25em", color: "var(--color-cv-green)", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "var(--font-body)", fontSize: "0.55rem", fontWeight: 600, letterSpacing: "0.2em", color: "var(--color-cv-red)", textTransform: "uppercase" }}>
             Colchoes
           </span>
         </motion.a>
 
         {/* Desktop nav */}
-        <nav style={{ display: "flex", gap: "2.5rem", alignItems: "center" }} className="hidden md:flex">
+        <nav style={{ display: "flex", gap: "2rem", alignItems: "center" }} className="hidden md:flex">
           {links.map((l) => (
             <motion.a
               key={l.href}
               href={l.href}
-              style={{ fontFamily: "var(--font-body)", fontSize: "0.82rem", fontWeight: 500, color: "var(--color-cv-text)", letterSpacing: "0.04em" }}
-              whileHover={{ color: "var(--color-cv-green)" }}
-              transition={{ duration: 0.2 }}
+              style={{ fontFamily: "var(--font-body)", fontSize: "0.8rem", fontWeight: 500, color: "rgba(240,237,237,0.6)", letterSpacing: "0.06em", textTransform: "uppercase" }}
+              whileHover={{ color: "#F0EDED" }}
+              transition={{ duration: 0.15 }}
             >
               {l.label}
             </motion.a>
           ))}
           <motion.a
             href="#contato"
-            style={{
-              background: "var(--color-cv-green)",
-              color: "#F8F6F1",
-              fontFamily: "var(--font-body)",
-              fontSize: "0.8rem",
-              fontWeight: 500,
-              letterSpacing: "0.08em",
-              padding: "0.625rem 1.5rem",
-            }}
-            whileHover={{ scale: 1.03, backgroundColor: "var(--color-cv-green-l)" }}
+            style={{ background: "var(--color-cv-red)", color: "#F0EDED", fontFamily: "var(--font-body)", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", padding: "0.6rem 1.5rem" }}
+            whileHover={{ backgroundColor: "var(--color-cv-red-h)", scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
           >
-            Ver Produtos
+            Orcamento
           </motion.a>
         </nav>
 
@@ -92,47 +86,37 @@ export default function Header() {
               key={i}
               animate={
                 menuOpen
-                  ? i === 0
-                    ? { rotate: 45, y: 7 }
-                    : i === 1
-                    ? { opacity: 0 }
-                    : { rotate: -45, y: -7 }
+                  ? i === 0 ? { rotate: 45, y: 7 }
+                  : i === 1 ? { opacity: 0 }
+                  : { rotate: -45, y: -7 }
                   : { rotate: 0, y: 0, opacity: 1 }
               }
-              style={{ width: 22, height: 1.5, background: "var(--color-cv-text)", display: "block" }}
+              style={{ width: 22, height: 2, background: "var(--color-cv-red)", display: "block" }}
               transition={{ duration: 0.25 }}
             />
           ))}
         </motion.button>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as [number,number,number,number] }}
-            style={{ overflow: "hidden", background: "rgba(248,246,241,0.97)", borderTop: "1px solid var(--color-cv-border)" }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as [number,number,number,number] }}
+            style={{ overflow: "hidden", background: "rgba(8,8,8,0.98)", borderTop: "1px solid rgba(204,0,0,0.2)" }}
           >
             <div className="container" style={{ paddingTop: "1.5rem", paddingBottom: "2rem", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
               {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setMenuOpen(false)}
-                  style={{ fontFamily: "var(--font-body)", fontSize: "1rem", fontWeight: 500, color: "var(--color-cv-text)" }}
-                >
+                <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
+                  style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", fontWeight: 500, color: "rgba(240,237,237,0.7)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                   {l.label}
                 </a>
               ))}
-              <a
-                href="#contato"
-                onClick={() => setMenuOpen(false)}
-                style={{ background: "var(--color-cv-green)", color: "#F8F6F1", fontFamily: "var(--font-body)", fontSize: "0.85rem", fontWeight: 500, padding: "0.875rem 1.5rem", textAlign: "center", marginTop: "0.5rem" }}
-              >
-                Ver Produtos
+              <a href="#contato" onClick={() => setMenuOpen(false)}
+                style={{ background: "var(--color-cv-red)", color: "#F0EDED", fontFamily: "var(--font-body)", fontSize: "0.85rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", padding: "0.875rem 1.5rem", textAlign: "center", marginTop: "0.5rem" }}>
+                Orcamento
               </a>
             </div>
           </motion.div>

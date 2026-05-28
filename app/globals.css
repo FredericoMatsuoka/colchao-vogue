@@ -1,28 +1,28 @@
 /* ── Google Fonts ── */
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
 
 @import "tailwindcss";
 
 @theme inline {
-  /* Colchão Vogue — Design Tokens */
-  --color-cv-bg:       #F8F6F1;
-  --color-cv-bg-alt:   #EFECE5;
-  --color-cv-dark:     #0C0A07;
-  --color-cv-dark-2:   #1A1712;
-  --color-cv-text:     #1A1A18;
-  --color-cv-muted:    #6B6560;
-  --color-cv-green:    #2A3D35;
-  --color-cv-green-l:  #3D5A4F;
-  --color-cv-gold:     #C9A96E;
-  --color-cv-gold-dim: rgba(201, 169, 110, 0.15);
-  --color-cv-border:   rgba(26, 26, 24, 0.1);
+  /* Colchao Vogue — Preto & Vermelho */
+  --color-cv-bg:       #080808;
+  --color-cv-surface:  #111111;
+  --color-cv-card:     #181818;
+  --color-cv-red:      #CC0000;
+  --color-cv-red-h:    #E60000;
+  --color-cv-red-d:    #990000;
+  --color-cv-red-dim:  rgba(204, 0, 0, 0.12);
+  --color-cv-text:     #F0EDED;
+  --color-cv-muted:    rgba(240, 237, 237, 0.45);
+  --color-cv-border:   rgba(240, 237, 237, 0.08);
+  --color-cv-border-r: rgba(204, 0, 0, 0.25);
 
-  --font-heading: "Playfair Display", Georgia, serif;
+  --font-heading: "Oswald", "Arial Narrow", sans-serif;
   --font-body:    "Inter", system-ui, sans-serif;
 }
 
 :root {
-  --header-h: 5rem;
+  --header-h: 4.5rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,73 +45,61 @@ a { text-decoration: none; color: inherit; }
 
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding: 0 3rem;
+  padding: 0 2.5rem;
 }
 
 @media (max-width: 768px) {
-  .container { padding: 0 1.5rem; }
+  .container { padding: 0 1.25rem; }
 }
 
 .heading-xl {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7vw, 8rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(3.5rem, 8vw, 10rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: var(--color-cv-text);
 }
 
 .heading-lg {
   font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 4vw, 5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .heading-md {
   font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 2.5vw, 2.8rem);
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: clamp(1.6rem, 2.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 .label {
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-cv-green);
-}
-
-.label-gold {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-cv-gold);
+  color: var(--color-cv-red);
 }
 
 .body-text {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 400;
   line-height: 1.75;
   color: var(--color-cv-muted);
 }
 
-.divider {
-  width: 36px;
-  height: 1.5px;
-  background: var(--color-cv-green);
-}
-
-.divider-gold {
-  width: 36px;
-  height: 1.5px;
-  background: var(--color-cv-gold);
+.divider-red {
+  width: 40px;
+  height: 2px;
+  background: var(--color-cv-red);
 }

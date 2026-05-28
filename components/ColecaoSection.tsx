@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
@@ -12,10 +13,9 @@ const produtos = [
     nome: "Vogue Supreme",
     sub: "Espuma D45 | Molas Ensacadas",
     preco: "R$ 2.490",
-    tag: "Mais Vendido",
-    desc: "Combinacao perfeita de suporte e maciez com espuma de alta densidade e molas ensacadas de ultima geracao.",
-    cor: "#2A3D35",
-    tam: ["Solteiro", "Casal", "Queen", "King"],
+    tag: "MAIS VENDIDO",
+    desc: "Espuma D45 certificada pelo INMETRO com molas ensacadas de ultima geracao. Durabilidade e conforto incomparaveis.",
+    imagem: "/instagram/img4.jpg",
   },
   {
     id: 2,
@@ -23,10 +23,9 @@ const produtos = [
     nome: "Vogue Comfort",
     sub: "Espuma D33 | Pillow Top",
     preco: "R$ 1.290",
-    tag: "Custo-Beneficio",
-    desc: "Conforto acessivel com pillow top integrado e espuma D33 certificada pelo INMETRO.",
-    cor: "#4A3728",
-    tam: ["Solteiro", "Casal", "Queen"],
+    tag: "CUSTO-BENEFICIO",
+    desc: "Conforto acessivel com pillow top integrado e espuma D33 certificada. Ideal para o dia a dia.",
+    imagem: "/instagram/img5.jpg",
   },
   {
     id: 3,
@@ -34,43 +33,39 @@ const produtos = [
     nome: "Vogue Ortopedico",
     sub: "Molas Bonell | Alta Firmeza",
     preco: "R$ 1.890",
-    tag: "Ortopedico",
-    desc: "Indicado por especialistas para quem precisa de suporte firme e alinhamento perfeito da coluna.",
-    cor: "#1A2A4A",
-    tam: ["Solteiro", "Casal", "Queen", "King"],
+    tag: "ORTOPEDICO",
+    desc: "Suporte firme e alinhamento perfeito da coluna. Indicado por especialistas em saude do sono.",
+    imagem: "/instagram/img6.jpg",
   },
   {
     id: 4,
     categoria: "Cama Box",
     nome: "Box Base Flex",
-    sub: "Cama Box + Base | 2 Gavetas",
+    sub: "Cama Box + 2 Gavetas",
     preco: "R$ 1.690",
-    tag: "Com Gavetas",
-    desc: "Conjunto completo com base robusta em madeira compensada e duas gavetas de armazenamento.",
-    cor: "#3D2A1A",
-    tam: ["Casal", "Queen", "King"],
+    tag: "COM GAVETAS",
+    desc: "Base robusta em madeira compensada com duas gavetas de armazenamento. Praticidade e elegancia.",
+    imagem: "/instagram/img1.jpg",
   },
   {
     id: 5,
     categoria: "Cama Box",
-    nome: "Box Premium Bal",
-    sub: "Box Bau | Abertura a Gas",
+    nome: "Box Premium Bau",
+    sub: "Abertura a Gas | Bau",
     preco: "R$ 2.190",
-    tag: "Com Bau",
-    desc: "Base bau com abertura pneumatica a gas. Maximo aproveitamento do espaco sem esforco.",
-    cor: "#2A1A3D",
-    tam: ["Casal", "Queen", "King"],
+    tag: "COM BAU",
+    desc: "Abertura pneumatica a gas. Maximo aproveitamento do espaco sem esforco algum.",
+    imagem: "/instagram/img9.jpg",
   },
   {
     id: 6,
     categoria: "Conjunto",
     nome: "Kit Vogue Completo",
-    sub: "Colchao + Cama Box + 2 Travesseiros",
+    sub: "Colchao + Box + 2 Travesseiros",
     preco: "R$ 3.490",
-    tag: "Kit Completo",
-    desc: "Tudo que voce precisa para dormir com qualidade. Kit completo com entrega e montagem inclusa.",
-    cor: "#1A3D2A",
-    tam: ["Casal", "Queen", "King"],
+    tag: "KIT COMPLETO",
+    desc: "Tudo que voce precisa. Kit completo com entrega e montagem inclusa em Goiania e regiao.",
+    imagem: "/instagram/img7.jpg",
   },
 ];
 
@@ -78,59 +73,57 @@ const categorias = ["Todos", "Colchao", "Cama Box", "Conjunto"];
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
 };
 const item = {
   hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
 export default function ColecaoSection() {
   const [cat, setCat] = useState("Todos");
-
   const filtered = cat === "Todos" ? produtos : produtos.filter((p) => p.categoria === cat);
 
   return (
-    <section id="colecao" style={{ padding: "7rem 0", background: "var(--color-cv-bg)" }}>
+    <section id="colecao" style={{ padding: "6rem 0", background: "var(--color-cv-surface)" }}>
       <div className="container">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          style={{ marginBottom: "3.5rem" }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ marginBottom: "3rem" }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.25rem" }}>
-            <span className="divider" />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
+            <span className="divider-red" />
             <span className="label">Nossa Colecao</span>
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "1.5rem" }}>
             <h2 className="heading-lg" style={{ color: "var(--color-cv-text)" }}>
-              Encontre o seu
-              <br />
-              <em style={{ color: "var(--color-cv-green)" }}>colchao ideal</em>
+              ENCONTRE SEU<br />
+              <span style={{ color: "var(--color-cv-red)" }}>COLCHAO IDEAL</span>
             </h2>
-
             {/* Filtros */}
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
               {categorias.map((c) => (
                 <motion.button
                   key={c}
                   onClick={() => setCat(c)}
                   style={{
-                    background: cat === c ? "var(--color-cv-green)" : "transparent",
-                    color: cat === c ? "#F8F6F1" : "var(--color-cv-muted)",
+                    background: cat === c ? "var(--color-cv-red)" : "transparent",
+                    color: cat === c ? "#F0EDED" : "rgba(240,237,237,0.45)",
                     fontFamily: "var(--font-body)",
-                    fontSize: "0.8rem",
-                    fontWeight: 500,
-                    letterSpacing: "0.04em",
+                    fontSize: "0.72rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
                     padding: "0.5rem 1.25rem",
-                    border: cat === c ? "1px solid var(--color-cv-green)" : "1px solid var(--color-cv-border)",
+                    border: cat === c ? "1.5px solid var(--color-cv-red)" : "1.5px solid rgba(240,237,237,0.12)",
                     cursor: "pointer",
                   }}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
                 >
                   {c}
@@ -147,111 +140,62 @@ export default function ColecaoSection() {
             variants={container}
             initial="hidden"
             animate="show"
-            exit={{ opacity: 0, transition: { duration: 0.2 } }}
-            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: "1.5rem" }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))", gap: "1.5px" }}
           >
             {filtered.map((p) => (
               <motion.div
                 key={p.id}
                 variants={item}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                style={{
-                  background: "#fff",
-                  border: "1px solid var(--color-cv-border)",
-                  overflow: "hidden",
-                  cursor: "pointer",
-                }}
+                style={{ position: "relative", background: "var(--color-cv-card)", overflow: "hidden", cursor: "pointer" }}
+                whileHover="hover"
               >
-                {/* Color band / visual */}
-                <div
-                  style={{
-                    height: "200px",
-                    background: p.cor,
-                    position: "relative",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    overflow: "hidden",
-                  }}
-                >
-                  {/* Abstract shape */}
-                  <div style={{
-                    width: "160px",
-                    height: "80px",
-                    background: "rgba(255,255,255,0.06)",
-                    borderRadius: "8px",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}>
-                    <div style={{ width: "120px", height: "20px", background: "rgba(255,255,255,0.12)", borderRadius: "4px" }} />
-                  </div>
-                  <div style={{
-                    position: "absolute",
-                    top: "1rem",
-                    left: "1rem",
-                    background: "var(--color-cv-gold)",
-                    color: "#0C0A07",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.65rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.1em",
-                    padding: "0.3rem 0.7rem",
-                  }}>
+                {/* Image */}
+                <div style={{ position: "relative", height: "260px", overflow: "hidden" }}>
+                  <motion.div
+                    variants={{ hover: { scale: 1.05 } }}
+                    transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+                    style={{ position: "absolute", inset: 0 }}
+                  >
+                    <Image
+                      src={p.imagem}
+                      alt={p.nome}
+                      fill
+                      style={{ objectFit: "cover" }}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                  </motion.div>
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 60%)" }} />
+                  {/* Tag */}
+                  <div style={{ position: "absolute", top: "1rem", left: "1rem", background: "var(--color-cv-red)", color: "#F0EDED", fontFamily: "var(--font-body)", fontSize: "0.62rem", fontWeight: 700, letterSpacing: "0.12em", padding: "0.3rem 0.75rem" }}>
                     {p.tag}
+                  </div>
+                  {/* Price on image */}
+                  <div style={{ position: "absolute", bottom: "1rem", left: "1rem" }}>
+                    <div style={{ fontFamily: "var(--font-body)", fontSize: "0.65rem", color: "rgba(240,237,237,0.5)", marginBottom: "2px" }}>A partir de</div>
+                    <div style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", fontWeight: 700, color: "#F0EDED", lineHeight: 1 }}>{p.preco}</div>
                   </div>
                 </div>
 
-                {/* Card body */}
+                {/* Body */}
                 <div style={{ padding: "1.5rem" }}>
-                  <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", fontWeight: 600, letterSpacing: "0.15em", color: "var(--color-cv-muted)", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+                  <div style={{ fontFamily: "var(--font-body)", fontSize: "0.65rem", fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-cv-muted)", marginBottom: "0.4rem" }}>
                     {p.sub}
                   </div>
-                  <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "1.5rem", fontWeight: 500, color: "var(--color-cv-text)", marginBottom: "0.75rem" }}>
+                  <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "1.5rem", fontWeight: 600, textTransform: "uppercase", color: "var(--color-cv-text)", letterSpacing: "0.03em", marginBottom: "0.75rem" }}>
                     {p.nome}
                   </h3>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "0.9rem", color: "var(--color-cv-muted)", lineHeight: 1.65, marginBottom: "1.25rem" }}>
+                  <p style={{ fontFamily: "var(--font-body)", fontSize: "0.85rem", color: "var(--color-cv-muted)", lineHeight: 1.65, marginBottom: "1.5rem" }}>
                     {p.desc}
                   </p>
-
-                  {/* Tamanhos */}
-                  <div style={{ display: "flex", gap: "0.4rem", marginBottom: "1.5rem", flexWrap: "wrap" }}>
-                    {p.tam.map((t) => (
-                      <span
-                        key={t}
-                        style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", fontWeight: 500, color: "var(--color-cv-muted)", padding: "0.25rem 0.6rem", border: "1px solid var(--color-cv-border)" }}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <div>
-                      <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "var(--color-cv-muted)", marginBottom: "2px" }}>A partir de</div>
-                      <div style={{ fontFamily: "var(--font-heading)", fontSize: "1.75rem", fontWeight: 500, color: "var(--color-cv-text)" }}>{p.preco}</div>
-                    </div>
-                    <motion.button
-                      style={{
-                        background: "var(--color-cv-green)",
-                        color: "#F8F6F1",
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.78rem",
-                        fontWeight: 500,
-                        letterSpacing: "0.06em",
-                        padding: "0.625rem 1.25rem",
-                        border: "none",
-                        cursor: "pointer",
-                      }}
-                      whileHover={{ scale: 1.05, backgroundColor: "var(--color-cv-green-l)" }}
-                      whileTap={{ scale: 0.95 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                    >
-                      Ver Detalhes
-                    </motion.button>
-                  </div>
+                  <motion.button
+                    style={{ width: "100%", background: "var(--color-cv-red)", color: "#F0EDED", fontFamily: "var(--font-body)", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", padding: "0.75rem", border: "none", cursor: "pointer" }}
+                    whileHover={{ backgroundColor: "var(--color-cv-red-h)" }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    Pedir Orcamento
+                  </motion.button>
                 </div>
               </motion.div>
             ))}
